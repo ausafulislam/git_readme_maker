@@ -1,7 +1,7 @@
 
-import { DialogButton } from "@/components/DialogButton";
 import Hero from "@/components/Hero";
 import MainCard from "@/components/MainCard";
+import NativeAd from "@/components/NativeAdBanner";
 
 
 export default function Home() {
@@ -18,8 +18,11 @@ export default function Home() {
             Simply enter any GitHub URL to analyze the repository and generate a polished README.
           </p>
         </div>
-          <MainCard />
+        <MainCard />
       </main>
+      {/* Adsterra Native Banner Ads div */}
+      <NativeAd />
     </>
+
   );
 }

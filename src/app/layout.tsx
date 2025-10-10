@@ -96,19 +96,23 @@ export default function RootLayout({
         {children}
         <Footer />
 
-        {/* Adsterra Ads Script TAG */}
+        {/* Adsterra Socialbar ads */}
         <Script
           type="text/javascript"
           src="//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js"
           strategy="afterInteractive"
         />
-        
-        <Script 
-          type='text/javascript' 
+        {/* Adsterra Popunder ads*/}
+        <Script
+          type='text/javascript'
           src='//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js'
           strategy="afterInteractive"
         />
-        
+        {/* Adsterra Native banner ads */}
+        <Script
+          async={true} data-cfasync="false" src="//pl27824970.effectivegatecpm.com/ab7b9c07833fdff9cb4487942aeda49e/invoke.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

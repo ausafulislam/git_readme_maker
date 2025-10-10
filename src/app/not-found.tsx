@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
+import NativeAd from "@/components/NativeAdBanner";
 
 export default function NotFound() {
     return (
@@ -56,6 +57,9 @@ export default function NotFound() {
                         </Link>
                     </div>
                 </motion.div>
+
+                {/* Adsterra Native Banner Ads div */}
+                <NativeAd />
             </main>
 
         </div>
