@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Lilita_One } from "next/font/google";
+import Script from "next/script"
 
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     title: "GitHub README Generator",
     description:
       "Easily generate professional README.md files for your GitHub repositories with our GitHub README Generator. Simplify your project documentation with this intuitive tool.",
-    url: "https://gitreadme-maker.vercel.app", 
+    url: "https://gitreadme-maker.vercel.app",
     siteName: "GitReadMe",
     type: "website",
     images: [
@@ -94,7 +95,13 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        <script type='text/javascript' src='//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js'></script>
+
+        {/* Adsterra Ads Script TAG */}
+        <Script
+          type="text/javascript"
+          src="//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
