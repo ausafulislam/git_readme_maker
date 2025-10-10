@@ -94,6 +94,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <script type='text/javascript' src='//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js'></script>
       </body>
     </html>
   );
