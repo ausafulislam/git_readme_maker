@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import { cx } from "../../src/utils";
+import { cx } from "@/utils";
 import { DialogButton } from "./DialogButton";
 
 export function Header() {

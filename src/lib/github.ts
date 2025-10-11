@@ -23,7 +23,7 @@ export async function analyzeRepository(repoUrl: string): Promise<RepoAnalysisTy
     const matches = repoUrl.match(/github\.com\/([^/]+)\/([^/]+)/);
     if (!matches) throw new Error('Invalid GitHub repository URL');
 
-    const [_, owner, repo] = matches;
+    const [ owner, repo] = matches;
 
     const octokit = new Octokit({
         auth: process.env.NEXT_PUBLIC_GITHUB_TOKEN || '',

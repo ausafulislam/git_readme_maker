@@ -1,7 +1,6 @@
 
 import Hero from "@/components/Hero";
 import MainCard from "@/components/MainCard";
-import NativeAd from "@/components/NativeAdBanner";
 
 
 export default function Home() {
@@ -20,8 +19,7 @@ export default function Home() {
         </div>
         <MainCard />
       </main>
-      {/* Adsterra Native Banner Ads div */}
-      <NativeAd />
+
     </>
 
   );
