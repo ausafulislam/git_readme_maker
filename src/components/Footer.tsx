@@ -12,7 +12,7 @@ export function Footer() {
                         <span>
                             Made by{" "}
                             <Link
-                                href="https://ausafulislam-xyz.vercel.app"
+                                href="https://ausafulislam.vercel.app"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-purple-600 hover:underline font-medium"
@@ -25,4 +25,5 @@ export function Footer() {
             </div>
         </footer>
     );
+
 }
