@@ -87,16 +87,4 @@ The project follows a modular code structure, with separate directories for comp
 
 While contributions are not formally accepted, you can fork the repository and modify it to suit your needs. Make sure to follow the project's code structure and guidelines.
 
-
-
-<br><br>
-<div align="center">
-<img src="https://avatars.githubusercontent.com/u/165744535?v=4" width="120" />
-<h3>Ausaf ul Islam</h3>
-<p>Software Developer, Tech Explorer, and Problem Solver with a passion for growing in computer science.</p>
-</div>
-<br>
-<p align="right">
-<img src="https://gitfull.vercel.app/appLogo.png" width="20"/>  <a href="https://gitfull.vercel.app">Made by GitFull</a>
-</p>
     
