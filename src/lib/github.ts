@@ -190,7 +190,7 @@ ${analysis.packageJson ? `- **Key Dependencies:** ${Object.keys(analysis.package
 === 🛠️ BADGE TEMPLATES ===
 Use these dynamic badge templates:
 - Version: \`![Version](https://img.shields.io/badge/version-${analysis.forks || '1.0.0'}-blue)\`
-- License: \`![License](https://img.shields.io/badge/license-${analysis.license || 'MIT'}-green)\`
+- License: \`![License](https://img.shields.io/badge/license/${analysis.name}-green)\`
 - Stars: \`![Stars](https://img.shields.io/github/stars/${analysis.owner}/${analysis.name}?style=social)\`
 
 === 🎯 TASK ===
@@ -213,7 +213,7 @@ Generate a complete, production-ready README.md using all provided information. 
 
 ### 🏷️ Badge Examples
 - Version: ![Version](https://img.shields.io/badge/version-1.0.0-blue)
-- License: ![License](https://img.shields.io/badge/license-${analysis.license || 'MIT'}-green)
+- License: ![License](https://img.shields.io/badge/license/${analysis.name}-green)
 - Stars: ![Stars](https://img.shields.io/github/stars/${analysis.owner}/${analysis.name}?style=social)
 - Forks: ![Forks](https://img.shields.io/github/forks/${analysis.owner}/${analysis.name}?style=social)
 
