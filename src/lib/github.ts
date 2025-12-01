@@ -137,7 +137,6 @@ ${analysis.packageJson ? `- **Key Dependencies:** ${Object.keys(analysis.package
      * GitHub stars
      * GitHub forks
      * Any other relevant badges
-   - Example: ![Version](https://img.shields.io/badge/version-1.0.0-blue) ![License](https://img.shields.io/badge/license-MIT-green)
    - Preview Image: Project preview image/screenshot (use \`![example-preview-image](/preview_example.png)\` placeholder if none available)
 
 2. **FEATURES SECTION**
@@ -192,7 +191,7 @@ ${analysis.packageJson ? `- **Key Dependencies:** ${Object.keys(analysis.package
 Use these dynamic badge templates:
 - Version: \`![Version](https://img.shields.io/badge/version-${analysis.forks || '1.0.0'}-blue)\`
 - License: \`![License](https://img.shields.io/badge/license-${analysis.license || 'MIT'}-green)\`
-- Stars: \`![Stars](https://img.shields.io/github/stars/${analysis.name}?style=social)\`
+- Stars: \`![Stars](https://img.shields.io/github/stars/${analysis.owner}/${analysis.name}?style=social)\`
 
 === 🎯 TASK ===
 Generate a complete, production-ready README.md using all provided information. Ensure:
@@ -215,7 +214,8 @@ Generate a complete, production-ready README.md using all provided information. 
 ### 🏷️ Badge Examples
 - Version: ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 - License: ![License](https://img.shields.io/badge/license-${analysis.license || 'MIT'}-green)
-- Stars: ![Stars](https://img.shields.io/github/stars/${analysis.name.split('/')[0]}/${analysis.name.split('/')[1]}?style=social)
+- Stars: ![Stars](https://img.shields.io/github/stars/${analysis.owner}/${analysis.name}?style=social)
+- Forks: ![Forks](https://img.shields.io/github/forks/${analysis.owner}/${analysis.name}?style=social)
 
 🎯 Generate the full **README.md** using the details above. Format it perfectly in Markdown.
 `;
