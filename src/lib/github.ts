@@ -4,6 +4,7 @@ import { Octokit } from 'octokit';
 const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY || '');
 
 export type RepoAnalysisType = {
+    owner: string;
     name: string;
     description: string;
     languages: Record<string, number>;
@@ -19,30 +20,31 @@ export type RepoAnalysisType = {
 };
 
 export async function analyzeRepository(repoUrl: string): Promise<RepoAnalysisType> {
-    // Extract owner and repo name from URL
+    // Extract owner and repo
     const matches = repoUrl.match(/github\.com\/([^/]+)\/([^/]+)/);
     if (!matches) throw new Error('Invalid GitHub repository URL');
 
-    const [ owner, repo] = matches;
+    const owner = matches[1];
+    const repo = matches[2];
 
     const octokit = new Octokit({
         auth: process.env.NEXT_PUBLIC_GITHUB_TOKEN || '',
         userAgent: 'README Generator/v1.0.0'
     });
 
-    // Get repo details
+    // Fetch repo metadata
     const { data: repoData } = await octokit.rest.repos.get({
         owner,
         repo
     });
 
-    // Get languages
+    // Fetch languages
     const { data: languages } = await octokit.rest.repos.listLanguages({
         owner,
         repo
     });
 
-    // Get contents of root directory
+    // Repo root contents
     const { data: contents } = await octokit.rest.repos.getContent({
         owner,
         repo,
@@ -53,31 +55,34 @@ export async function analyzeRepository(repoUrl: string): Promise<RepoAnalysisTy
         ? contents.map(item => item.name)
         : [];
 
-    // Get package.json if exists
-    let packageJson = null;
+    // Get package.json if available
+    let packageJson = undefined;
+
     if (structure.includes('package.json')) {
         try {
-            const { data: packageJsonContent } = await octokit.rest.repos.getContent({
+            const { data: pkg } = await octokit.rest.repos.getContent({
                 owner,
                 repo,
                 path: 'package.json'
             });
 
-            if ('content' in packageJsonContent) {
-                packageJson = JSON.parse(Buffer.from(packageJsonContent.content, 'base64').toString());
+            if ('content' in pkg && pkg.content) {
+                const decoded = Buffer.from(pkg.content, 'base64').toString();
+                packageJson = JSON.parse(decoded);
             }
         } catch (error) {
             console.error('Error reading package.json:', error);
         }
     }
 
-    // Get contributors
+    // Contributors
     const { data: contributors } = await octokit.rest.repos.listContributors({
         owner,
         repo
     });
 
     return {
+        owner,
         name: repoData.name,
         description: repoData.description || '',
         languages,
@@ -87,7 +92,10 @@ export async function analyzeRepository(repoUrl: string): Promise<RepoAnalysisTy
         stars: repoData.stargazers_count,
         forks: repoData.forks_count,
         issues: repoData.open_issues_count,
-        contributors: contributors.map(c => c.login).filter((login): login is string => login !== undefined).slice(0, 10)
+        contributors: contributors
+            .map(c => c.login)
+            .filter((login): login is string => login !== undefined)
+            .slice(0, 10)
     };
 }
 
@@ -102,7 +110,7 @@ export async function generateReadme(analysis: RepoAnalysisType): Promise<string
         }
     });
 
-    const readmeGeneratorPrompt = `
+    const readmePrompt = `
 📝 **Professional README.md Generator**
 
 Create a **high-quality, well-structured README.md** for a GitHub repository with the following specifications:
@@ -212,21 +220,16 @@ Generate a complete, production-ready README.md using all provided information. 
 🎯 Generate the full **README.md** using the details above. Format it perfectly in Markdown.
 `;
 
-
     try {
-        const result = await model.generateContent(readmeGeneratorPrompt);
+        const result = await model.generateContent(readmePrompt);
         const response = await result.response;
 
-        // Post-process the response for consistency
         let readme = response.text();
 
-        // Ensure proper header formatting
-        if (!readme.startsWith('# ')) {
+        // Ensure top-level header
+        if (!readme.startsWith('#')) {
             readme = `# ${analysis.name}\n\n${readme}`;
         }
-
-        // Add divider between sections if missing
-        readme = readme.replace(/\n## /g, '\n\n## ');
 
         return readme;
     } catch (error) {

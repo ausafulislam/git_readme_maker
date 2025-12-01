@@ -98,8 +98,8 @@ export default function RootLayout({
 
         {/* Adsterra Popunder ads*/}
         <Script
-          type='text/javascript' 
-          src='//predominantbrutallyscissors.com/a9/b8/d4/a9b8d4f349027586aedd6a2b3c6e6fdf.js'
+          type='text/javascript'
+          src='//pl27820382.effectivegatecpm.com/ac/25/42/ac2542dfd54d641b4695baee2f6bc086.js'
           strategy="afterInteractive"
         />
       </body>
