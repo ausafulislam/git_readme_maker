@@ -1,175 +1,102 @@
-# Git Readme Generator
+# Git Readme Maker
+![thumbnail](./public/assets/landingPage-ca93ebf2-dd09-43ea-b508-09ea37306719)
+## 🗂️  Description
 
-# 📝 Your Ultimate README Generator
+The Git Readme Maker is a tool designed to simplify the process of creating high-quality README files for GitHub repositories. It analyzes a repository's structure, languages, and contributors, then generates a customized README.md file. This project is perfect for developers looking to streamline their workflow and create professional-looking README files.
 
-Easily generate professional README.md files for your GitHub repositories with our GitHub README Generator.
+The Git Readme Maker is built with Next.js, TypeScript, and utilizes various libraries to provide a seamless user experience. It allows users to input a repository URL, analyze the repository, and generate a README file.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT_License-green)
-![Stars](https://img.shields.io/github/stars/ausafulislam/git_readme_maker?style=social)
-![Forks](https://img.shields.io/github/forks/ausafulislam/git_readme_maker?style=social)
+## ✨ Key Features
 
-![Project Preview](/public/og-image.jpg)
+### **Repository Analysis**
+* Analyzes repository structure, languages, and contributors
+* Provides insights into repository metadata
 
+### **README Generation**
+* Generates customized README.md files
+* Utilizes Google Generative AI model for content creation
 
-## ✨ Features
+### **User Interface**
+* Interactive and user-friendly interface
+* Allows users to input repository URL and customize README file
 
-*   **✨ AI-Powered Generation:** Leverage the power of AI to generate comprehensive and professional READMEs with intelligent content suggestions.
-*   **🚀 Customizable Templates:** Tailor your READMEs to specific project needs using flexible, pre-defined templates that ensure consistency and quality.
-*   **🎨 Rich Markdown Support:** Enjoy full Markdown capabilities, including code blocks, images, tables, and more, for beautifully formatted documentation.
-*   **⚡ Quick & Easy Setup:** Get started in minutes with a straightforward installation process and an intuitive user interface designed for efficiency.
-*   **🔗 GitHub Integration:** Seamlessly integrate with GitHub to streamline your workflow and potentially update repository READMEs directly.
+## 🗂️ Folder Structure
 
-
-## 🛠️ Installation Guide
-
-To get `git_readme_maker` up and running on your local machine, follow these simple steps.
-
-### Prerequisites
-
-Ensure you have the following installed:
-
-*   Node.js (LTS version recommended)
-*   npm (comes with Node.js) or Yarn
-
-### Clone the Repository
-
-First, clone the `git_readme_maker` repository to your local machine:
-
-```bash
-git clone https://github.com/ausafulislam/git_readme_maker.git
+```mermaid
+graph TD;
+  src-->components;
+  src-->lib;
+  src-->app;
+  components-->ui;
+  lib-->github;
+  app-->page;
 ```
 
-### Navigate to Project Directory
+## 🛠️ Tech Stack
 
-Change into the project directory:
+![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js&logoColor=white&style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white&style=for-the-badge)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white&style=for-the-badge)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwind-css&logoColor=white&style=for-the-badge)
+![Google Generative AI](https://img.shields.io/badge/Google_Generative_AI-4285F4?logo=google&logoColor=white&style=for-the-badge)
 
-```bash
-cd git_readme_maker
-```
+## ⚙️ Setup Instructions
 
-### Install Dependencies
+* Clone the repository: `https://github.com/ausafulislam/git_readme_maker.git`
+* Install dependencies: `npm install`
+* Start the development server: `npm run dev`
 
-Install the necessary project dependencies using either npm or Yarn:
+## 📁 Configuration Files
 
-**Using npm:**
+The project uses various configuration files to manage dependencies, scripts, and settings.
 
-```bash
-npm install
-```
+* `package.json`: defines project metadata, scripts, dependencies, and devDependencies
+* `next.config.ts`: defines Next.js configuration settings
+* `tsconfig.json`: defines TypeScript compiler options
+* `eslint.config.mjs`: defines ESLint configuration settings
+* `postcss.config.mjs`: defines PostCSS configuration settings
 
-**Using Yarn:**
+## 🤖 GitHub Actions
 
-```bash
-yarn install
-```
+The project utilizes GitHub Actions to automate workflows and streamline the development process.
 
-### Run the Development Server
+## 📝 README Generation
 
-Once the dependencies are installed, you can start the development server:
+The README generation process involves analyzing the repository, fetching metadata, and generating a customized README.md file.
 
-**Using npm:**
+* `src/lib/github.ts`: provides functions for interacting with GitHub repositories
+* `src/components/RepoAnalysis.tsx`: displays information about a GitHub repository
+* `src/components/ReadmePreview.tsx`: previews README content
 
-```bash
-npm run dev
-```
+## 📊 Repository Analysis
 
-**Using Yarn:**
+The repository analysis process involves fetching metadata about a GitHub repository.
 
-```bash
-yarn dev
-```
+* `src/lib/github.ts`: provides functions for analyzing repository metadata
+* `src/components/RepoAnalysis.tsx`: displays information about a GitHub repository
 
-The application should now be running locally, typically accessible at `http://localhost:3000`.
+## 💻 Code Structure
 
+The project follows a modular code structure, with separate directories for components, libraries, and pages.
 
-## 🚀 Usage Examples
+* `src/components`: contains reusable UI components
+* `src/lib`: contains utility functions and libraries
+* `src/app`: contains Next.js page components
 
-`git_readme_maker` provides an intuitive interface to generate your READMEs.
+## 📝 Contributing
 
-### Basic Usage
-
-1.  **Start the Application:** Run the development server as described in the [Installation Guide](#installation-guide).
-2.  **Input Project Details:** Navigate to the application in your browser. You will be presented with fields to input your project's name, description, key features, installation steps, and more.
-3.  **Generate README:** As you input information, the README will be dynamically generated and displayed in real-time.
-4.  **Copy/Export:** Once satisfied, you can easily copy the generated Markdown content or use any provided export options.
-
-### Example Scenario
-
-Imagine you're creating a new web application. You would input its name, a concise description, list its core features (e.g., "User Authentication," "Real-time Chat"), detail the `npm install` and `npm start` commands, and outline contribution guidelines. `git_readme_maker` will then compile all this information into a beautifully formatted, professional `README.md` file, ready for your GitHub repository.
+While contributions are not formally accepted, you can fork the repository and modify it to suit your needs. Make sure to follow the project's code structure and guidelines.
 
 
-## 🗺️ Project Roadmap
 
-Our goal is to continuously improve `git_readme_maker` and add more powerful features.
-
-### Current Version (v1.0.0)
-
-*   Initial release with core README generation capabilities.
-*   Support for essential README sections (Features, Installation, Usage, License).
-
-### Upcoming Features (v1.1.0)
-
-*   🌐 **Multi-language README Generation:** Support for generating READMEs in multiple languages.
-*   💾 **Export Options:** Ability to export generated READMEs to `.md` and `.pdf` formats.
-*   🎨 **More Customizable Themes:** Introduce additional pre-defined themes and styling options for README layouts.
-*   🔄 **GitHub Sync:** Direct integration to push generated READMEs to a specified GitHub repository.
-
-### Future Vision (v2.0.0+)
-
-*   🤖 **Advanced AI Content Suggestions:** Leverage AI to analyze code and suggest relevant content for README sections automatically.
-*   🤝 **Collaborative Editing:** Enable multiple users to work on a README simultaneously.
-*   📊 **README Analytics:** Provide insights into README engagement (e.g., views, clicks).
-
-
-## 🤝 Contribution Guidelines
-
-We welcome contributions to `git_readme_maker`! Please follow these guidelines to ensure a smooth collaboration process.
-
-### Code Style
-
-*   We use ESLint and Prettier for code formatting and linting.
-*   Before committing, please run the following commands to ensure your code adheres to our style guidelines:
-    ```bash
-    npm run lint
-    npm run format
-    ```
-
-### Branch Naming Conventions
-
-*   Use descriptive branch names with prefixes indicating the type of change:
-    *   `feature/your-new-feature` (e.g., `feature/add-dark-mode`)
-    *   `bugfix/issue-description` (e.g., `bugfix/fix-installation-bug`)
-    *   `chore/task-description` (e.g., `chore/update-dependencies`)
-    *   `docs/documentation-update` (e.g., `docs/add-contributing-guide`)
-
-### Pull Request Process
-
-1.  **Fork** the `git_readme_maker` repository.
-2.  **Clone** your forked repository to your local machine.
-3.  **Create a new branch** from `main` (`git checkout -b feature/your-feature-name`).
-4.  **Make your changes**, ensuring they follow our code style.
-5.  **Commit your changes** with a clear and concise commit message (e.g., `feat: Add new badge generation option`).
-6.  **Push** your changes to your new branch on your forked repository (`git push origin feature/your-feature-name`).
-7.  **Open a Pull Request** against the `main` branch of the original `git_readme_maker` repository.
-8.  Provide a clear description of your changes and reference any related issues.
-
-### Testing Requirements
-
-*   Ensure all new features or bug fixes have corresponding tests.
-*   Run tests locally before submitting a Pull Request:
-    ```bash
-    npm test
-    ```
-*   All tests must pass.
-
-
-## 📄 License Information
-
-`git_readme_maker` is distributed under the [MIT License](LICENSE). This means you are free to use, modify, and distribute the software, provided you include the original copyright and license notice.
-
-```
-Copyright (c) 2025 ausafulislam
-```
-
-For more details, see the [LICENSE](LICENSE) file in the repository.
+<br><br>
+<div align="center">
+<img src="https://avatars.githubusercontent.com/u/165744535?v=4" width="120" />
+<h3>Ausaf ul Islam</h3>
+<p>Software Developer, Tech Explorer, and Problem Solver with a passion for growing in computer science.</p>
+</div>
+<br>
+<p align="right">
+<img src="https://gitfull.vercel.app/appLogo.png" width="20"/>  <a href="https://gitfull.vercel.app">Made by GitFull</a>
+</p>
+    
